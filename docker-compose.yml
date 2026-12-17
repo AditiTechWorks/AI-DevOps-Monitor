@@ -1,0 +1,21 @@
+
+services:
+  ai-monitor:
+    build: .
+    container_name: ai-monitor
+    ports:
+      - "8501:8501"
+    volumes:
+      - ai-monitor-data:/app/data
+    networks:
+      - ai-devops-network
+    restart: unless-stopped
+
+volumes:
+  ai-monitor-data:
+    external: true
+    name: ai-monitor-data
+
+networks:
+  ai-devops-network:
+    driver: bridge
